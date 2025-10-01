@@ -10,7 +10,7 @@ SNOW-V is a synchronous stream cipher designed for secure and efficient encrypti
 - Full SNOW-V cipher implementation in C  
 - Key and IV initialization support  
 - Data encryption functionality  
-- Optimized for STM32F407VET6  
+ 
 
 ---
 
