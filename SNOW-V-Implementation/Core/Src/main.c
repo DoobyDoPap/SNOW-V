@@ -306,11 +306,13 @@ int main(void)
   {
     /* USER CODE END WHILE */
 	  HAL_UART_Transmit(&huart1,msg,mlen,HAL_MAX_DELAY);
+
+	  snowv_keyiv_setup(&ctx, key, iv); 
 	  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_8,GPIO_PIN_SET);
-	  snowv_keyiv_setup(&ctx, key, iv);
 	  snowv_crypt(&ctx, (const u8*)msg, ct, mlen);
 	  HAL_GPIO_WritePin(GPIOC,GPIO_PIN_8,GPIO_PIN_RESET);
-	  printf("CT     = %u\r\n",ct);
+	  
+	  printf("CT = %u\r\n",ct); 
 	  HAL_Delay(4000);
 
     /* USER CODE BEGIN 3 */
@@ -452,3 +454,4 @@ void assert_failed(uint8_t *file, uint32_t line)
   /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */
+
